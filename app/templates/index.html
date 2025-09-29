@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home {% endblock title %}
+
+{% block main-content %}
+ <section class="intro">
+        <div class="bg-image h-100 border" style="background-color: #e2e2e2;">
+          <div class="mask d-flex mt-5 h-100">
+            <div class="container border">
+                <div class="row justify-content-center">
+                 
+                    <div class="col-lg-4 col-md-8 col-sm-12 hide"  id = "addstudents">
+                     {% comment %} <div class="col-md-2 offset-2">
+                          <button type="button" class="btn btn-primary" id = "backbtn">Back</button>
+                      </div> {% endcomment %}
+                        <h1 class="text-center mb-4 fs-3 fw-light" style="font-family: poppins;">Add New Student</h1>
+    
+                        <form id="form" class="form-group ">
+                    {% csrf_token %}
+                            <input type="hidden" id="stuid" name="stuid">
+                            <input type="text" name="name" id="name" class="form-control mb-2 border" placeholder="Full Name">
+                            <input type="text" name="email" id="email" class="form-control mb-2 border" placeholder="Email">
+                            <input type="text" name="course"  id="course"class="form-control mb-2 border" placeholder="Course">
+                            {% comment %} <input type="text" name="address"  id="address"class="form-control mb-2 border" placeholder="address">
+                            <input type="text" name="dob"  id="dob"class="form-control mb-2 border" placeholder="Date of Birth"> {% endcomment %}
+                            <input type="submit" id="btnsave" class="btn w-100 btn-primary" value="Submit">
+                        </form>
+                        <!-- <hr> -->
+                        <!-- <p id="error"><strong class="text-danger"></strong></p> -->
+                    </div>
+                    </div>
+                      <div class="row justify-content-center" id = "viewall">
+                    
+
+                <div class="col-lg-8 col-md-12 col-sm-12 offset-2 " >
+                    <h1 class="text-center mb-4 fs-3 fw-light" style="font-family: poppins;">All Students</h1>
+                  <div class="card shadow-2-strong border" style="background-color: #ffffff;">
+                    <div class="card-body">
+                      <div class="table-responsive">
+                        <table class="table table-borderless mb-0">
+                          <thead>
+                            <tr>
+                              
+                              <th scope="col">S/N</th>
+                              <th scope="col">Name</th>
+                              <th scope="col">Email</th>
+                              <th scope="col">Course</th>
+                              <th scope="col">Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody id="tbody">
+                        
+                            
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<script>
+    var csrfToken = "{{ csrf_token }}";
+</script>
+{% endblock main-content %}
